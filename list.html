@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Budget List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h2>Emmanuel's Budget List</h2>
+        <p id="welcome"></p>
+
+        <!-- Logout button -->
+        <button id="logoutBtn" class="btn" style="margin-bottom: 20px;">Logout</button>
+
+        <!-- Add Item Form -->
+        <form id="budgetForm">
+            <input type="text" id="itemName" placeholder="Item name" required>
+            <input type="number" id="itemQty" placeholder="Quantity" min="1" required>
+            <input type="number" id="itemPrice" placeholder="Price per item" step="0.01" required>
+            <button type="submit" class="btn">Add Item</button>
+        </form>
+
+        <!-- Budget List -->
+        <ul id="budgetList"></ul>
+
+        <!-- Total -->
+        <h3>Total Budget: <span id="totalAmount">ZMW 0.00</span></h3>
+    </div>
+
+    <script src="list.js"></script>
+</body>
+
+</html>
