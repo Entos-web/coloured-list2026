@@ -1,199 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SmartBudget | Personal Finance Tracker</title>
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-
-    <!-- External CSS -->
-    <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Budget – Login</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <!-- Greeting Overlay -->
-    <div id="greeting-overlay" class="greeting-overlay">
-        <div class="greeting-content">
-            <div class="greeting-icon">
-                <i class="fas fa-chart-line"></i>
-            </div>
-            <h1 class="greeting-title">SmartBudget</h1>
-            <p class="greeting-subtitle">Your Personal Finance Tracker</p>
-            <div class="greeting-animation">
-                <div class="dot-floating"></div>
-                <div class="dot-floating delay-1"></div>
-                <div class="dot-floating delay-2"></div>
-            </div>
-            <button id="enter-app-btn" class="enter-btn">Enter App <i class="fas fa-arrow-right"></i></button>
+    <div class="credit">📘 School Budget Manager</div>
+    <div class="container">
+        <h2>💰 Budget Manager</h2>
+        <div id="authToggle">
+            <button id="showLoginBtn" class="active">Login</button>
+            <button id="showSignupBtn">Sign Up</button>
         </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form active">
+            <div class="input-box">
+                <input type="text" id="loginUsername" placeholder="Username" required>
+            </div>
+            <div class="input-box">
+                <input type="password" id="loginPassword" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signupForm" class="auth-form">
+            <div class="input-box">
+                <input type="text" id="signupUsername" placeholder="Username" required>
+            </div>
+            <div class="input-box">
+                <input type="password" id="signupPassword" placeholder="Password" required>
+            </div>
+            <div class="input-box">
+                <input type="password" id="signupConfirm" placeholder="Confirm Password" required>
+            </div>
+            <button type="submit" class="btn">Sign Up</button>
+        </form>
     </div>
 
-    <!-- Main App Content (Initially Hidden) -->
-    <div id="main-content" class="main-content" style="display: none;">
-        <!-- Login Page Theme Toggle Button (Only visible on login) -->
-        <button id="login-theme-toggle" class="theme-toggle-btn login-theme-btn" aria-label="Toggle dark/light mode">
-            <i class="fas fa-moon"></i>
-            <span class="toggle-text">Dark Mode</span>
-        </button>
-
-        
-
-        <!-- Login Container -->
-        <div class="container" id="login-container">
-            <div class="brand-header">
-                <i class="fas fa-wallet"></i>
-                <h2>SmartBudget</h2>
-            </div>
-            <h3 id="form-title">Welcome Back</h3>
-
-            <!-- Login Form -->
-            <form id="login-form">
-                <div class="input-box">
-                    <i class="fa fa-user"></i>
-                    <input type="text" id="login-username" placeholder="Username" required />
-                </div>
-                <div class="input-box">
-                    <i class="fa fa-lock"></i>
-                    <input type="password" id="login-password" placeholder="Password" required />
-                </div>
-                <button type="submit" class="btn">
-                    <span>Login</span>
-                    <i class="fas fa-arrow-right"></i>
-                </button>
-            </form>
-
-            <!-- Signup Form -->
-            <form id="signup-form" style="display: none">
-                <div class="input-box">
-                    <i class="fa fa-user"></i>
-                    <input type="text" id="signup-name" placeholder="Full Name" required />
-                </div>
-                <div class="input-box">
-                    <i class="fa fa-envelope"></i>
-                    <input type="email" id="signup-email" placeholder="Email" required />
-                </div>
-                <div class="input-box">
-                    <i class="fa fa-lock"></i>
-                    <input type="password" id="signup-password" placeholder="Password" required />
-                </div>
-                <button type="submit" class="btn">
-                    <span>Sign Up</span>
-                    <i class="fas fa-user-plus"></i>
-                </button>
-            </form>
-
-            <!-- Toggle Link -->
-            <div class="toggle">
-                <span id="toggle-text">Don't have an account? Sign up</span>
-            </div>
-        </div>
-
-        <!-- Dashboard Container (Initially Hidden) -->
-        <div class="dashboard-container" id="dashboard-container" style="display: none;">
-            <div class="dashboard-header">
-                <div class="logo-area">
-                    <i class="fas fa-wallet"></i>
-                    <span>SmartBudget</span>
-                </div>
-                <div class="user-info">
-                    <i class="fas fa-user-circle"></i>
-                    <span id="dashboard-username">User</span>
-                </div>
-                <div class="dashboard-controls">
-                    <!-- Single Theme Toggle Button on Dashboard -->
-                    <button id="dashboard-theme-toggle" class="icon-btn theme-toggle-dashboard" aria-label="Toggle theme">
-                        <i class="fas fa-moon"></i>
-                        <span>Dark Mode</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="dashboard-content">
-                <div class="welcome-section">
-                    <h1 class="dashboard-title">
-                        <i class="fas fa-chart-line"></i>
-                        My Budget Dashboard
-                    </h1>
-                    <p class="dashboard-subtitle">Track your expenses and stay in control of your finances</p>
-                </div>
-                
-                <!-- Add Budget Item Form -->
-                <div class="add-item-section">
-                    <div class="section-header">
-                        <i class="fas fa-plus-circle"></i>
-                        <h3>Add New Expense</h3>
-                    </div>
-                    <div class="input-group">
-                        <input type="text" id="item-name" placeholder="Item name (e.g., Groceries, Rent)" />
-                        <input type="number" id="item-price" placeholder="Amount (K)" step="0.01" />
-                        <button id="add-item-btn" class="btn-primary">
-                            <i class="fas fa-plus"></i>
-                            <span>Add Item</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Budget Summary -->
-                <div class="budget-summary">
-                    <div class="summary-card">
-                        <div class="card-icon">
-                            <i class="fas fa-shopping-cart"></i>
-                        </div>
-                        <div class="summary-info">
-                            <h3>Total Items</h3>
-                            <p id="total-items">0</p>
-                        </div>
-                    </div>
-                    <div class="summary-card">
-                        <div class="card-icon">
-                            <i class="fas fa-dollar-sign"></i>
-                        </div>
-                        <div class="summary-info">
-                            <h3>Total Budget</h3>
-                            <p id="total-budget">K0.00</p>
-                        </div>
-                    </div>
-                    <div class="summary-card">
-                        <div class="card-icon">
-                            <i class="fas fa-check-circle"></i>
-                        </div>
-                        <div class="summary-info">
-                            <h3>Purchased</h3>
-                            <p id="bought-count">0</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Budget List -->
-                <div class="budget-list-container">
-                    <div class="section-header">
-                        <i class="fas fa-list-ul"></i>
-                        <h3>My Shopping List</h3>
-                    </div>
-                    <div id="budget-list" class="budget-list">
-                        <div class="empty-state">
-                            <i class="fas fa-clipboard-list"></i>
-                            <p>No items yet. Start by adding your first expense!</p>
-                            <small>💡 Pro tip: Track every expense to stay within budget</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Logout Button - Repositioned at bottom right of dashboard -->
-            <button id="logout-btn" class="logout-fab" aria-label="Logout">
-                <i class="fas fa-sign-out-alt"></i>
-                <span>Logout</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- External JavaScript -->
     <script src="script.js"></script>
 </body>
 </html>
